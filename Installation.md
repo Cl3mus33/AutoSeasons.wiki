@@ -23,9 +23,10 @@
 4. Run a generation (see [Using AutoSeasons](Using-AutoSeasons) for what each option does).
 5. Enable the generated plugin (`AutoSeasons.esp` by default) in your mod manager, positioned
    after the mods it draws its seasonal art from.
-6. If your modlist uses PBR textures, also run [PGPatcher](https://github.com/hakasapl/PGPatcher)
-   afterward so it can act on the PBRNIFPatcher rules AutoSeasons generated — see
-   [PBR Support](PBR-Support).
+6. If your modlist uses Community Shaders' PBR or Complex Material (CM), run
+   [PGPatcher](https://github.com/hakasapl/PGPatcher) afterward (and after AutoBlend too, if you
+   use it) pointed at your full load order including AutoSeasons' own output — that's the step
+   that actually converts meshes to PBR/CM. See [PBR and Complex Material Support](PBR-Support).
 
 ## Updating
 

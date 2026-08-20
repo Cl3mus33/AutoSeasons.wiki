@@ -19,8 +19,8 @@ textures and meshes your other mods already ship.
   AutoSeasons looks for, so your own seasonal textures/meshes get picked up automatically.
 - **[For Mod Authors: A Practical Guide](For-Mod-Authors)** — worked examples with real file
   layouts for retextures, landscape textures, grass, and PBR.
-- **[PBR Support](PBR-Support)** — how AutoSeasons handles Community Shaders PBR texture packs and
-  PGPatcher, specifically.
+- **[PBR and Complex Material Support](PBR-Support)** — how AutoSeasons' seasonal duplicates flow
+  into a downstream PGPatcher run for both full PBR and Complex Material (CM).
 - **[Season Mod Conflicts](Season-Mod-Conflicts)** — how AutoSeasons avoids fighting other mods
   that already do their own seasonal swapping, and how to override that when you want to.
 - **[CLI Reference](CLI-Reference)** — running AutoSeasons headless/scripted instead of through the
@@ -42,8 +42,9 @@ folder) and an output folder, and it will:
    Seasons of Skyrim's own.
 2. Duplicate the matching records with the seasonal texture set, and write the
    `Data/Seasons/*.ini` files Seasons of Skyrim reads.
-3. Detect PBR-folder texture variants and author matching PBRNIFPatcher json rules for a
-   downstream [PGPatcher](https://github.com/hakasapl/PGPatcher) run.
+3. Detect PBR-folder texture variants and author matching PBRNIFPatcher json rules, and leave
+   Complex Material (CM) textures in place so a downstream
+   [PGPatcher](https://github.com/hakasapl/PGPatcher) run picks both up correctly.
 4. Detect and swap grass meshes per season, and optionally drop grass that has no winter variant
    so nothing looks out of place poking through snow.
 5. Skip records another mod already covers via its own `Data/Seasons` ini, to avoid fighting that

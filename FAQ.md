@@ -21,9 +21,11 @@ AutoSeasons win instead, use **Manage Season Mod Conflicts...** — see
 [Season Mod Conflicts](Season-Mod-Conflicts).
 
 **Do I need to run PGPatcher too?**
-Only if you're using PBR textures. AutoSeasons writes the PBRNIFPatcher rules a seasonal PBR
-variant needs, but the actual mesh conversion only happens when PGPatcher itself runs afterward.
-See [PBR Support](PBR-Support).
+If your modlist uses PBR or Complex Material (CM) at all, yes. AutoSeasons writes the plugin-side
+seasonal swap (and, for PBR, the PBRNIFPatcher rules a seasonal variant needs), but the actual mesh
+conversion to PBR/CM only happens when PGPatcher itself runs — after AutoSeasons (and after
+AutoBlend, if you use it), pointed at your full load order including AutoSeasons' own output. See
+[PBR and Complex Material Support](PBR-Support).
 
 **Is it safe to re-run AutoSeasons after installing new mods?**
 Yes. Every run clears AutoSeasons' own previous output first, then rebuilds from scratch against

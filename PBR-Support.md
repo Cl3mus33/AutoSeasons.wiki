@@ -1,9 +1,33 @@
-# PBR Support
+# PBR and Complex Material (CM) Support
 
-Skyrim's Community Shaders PBR terrain/object rendering is a separate pipeline from vanilla
-texturing, driven by [PGPatcher](https://github.com/hakasapl/PGPatcher) reading
-`PBRNIFPatcher/*.json` rule files to decide which meshes get converted to PBR at load time.
-AutoSeasons integrates with this pipeline rather than working around it.
+Community Shaders' two advanced material modes — full **PBR** and the older **Complex Material**
+(CM, the metalness/environment-mask workflow that predates full PBR) — are both handled by the
+same downstream tool: [PGPatcher](https://github.com/hakasapl/PGPatcher). It's PGPatcher, not
+AutoSeasons, that actually converts a mesh to use either one. AutoSeasons' job is to make sure its
+own seasonal duplicates are already set up correctly by the time PGPatcher runs, so they get
+converted right alongside everything else in your load order.
+
+**The practical takeaway for most users**: just run PGPatcher after AutoSeasons (and after
+AutoBlend too, if you use it), pointed at your full merged load order — which includes AutoSeasons'
+own generated output. PGPatcher's own output then goes at the bottom of your load order, after
+everything else. You don't need to do anything AutoSeasons-specific beyond that; the sections below
+are for anyone who wants to understand what's actually happening under the hood.
+
+## PBR vs. CM: what AutoSeasons does differently for each
+
+- **PBR** needs an explicit rule (a `PBRNIFPatcher/*.json` file) telling PGPatcher which texture to
+  convert and how. AutoSeasons authors these rules for its own seasonal PBR duplicates — see below.
+- **CM** needs no rule at all — PGPatcher detects it purely by file presence: if a `_m`/`_em`
+  environment-mask texture sits next to a diffuse texture, PGPatcher converts that mesh to CM
+  automatically. AutoSeasons doesn't need to do anything special here either: as long as a mod
+  ships a seasonal `_m`/`_em` file using the normal naming convention (same as a `_n` normal map —
+  see [Naming Conventions](Naming-Conventions)), it's already in place by the time PGPatcher's own
+  downstream pass looks for it, and gets picked up the same way the base (non-seasonal) texture
+  does.
+
+So: PBR requires AutoSeasons (or another mod) to author a rule; CM just requires the right file to
+exist on disk. Both are handled correctly by AutoSeasons' seasonal duplicates without the end user
+needing to configure anything.
 
 ## How PBR detection works
 
@@ -60,10 +84,10 @@ a **vanilla** landscape texture's own parallax/height slot. A PBR landscape text
 displacement map never triggers this — so a PBR-only modlist never ends up depending on
 TerrainHelper.esp unnecessarily.
 
-## Running PGPatcher afterward
+## Summary
 
-AutoSeasons never converts meshes to PBR itself, and never writes a `.nif` file. It only writes the
-plugin's texture-set references and the PBRNIFPatcher rule files that tell PGPatcher which meshes
-to convert and how. **Run PGPatcher after AutoSeasons**, pointed at the same merged load order
-(including AutoSeasons' own output), so it can act on the rules AutoSeasons just generated
-alongside every other mod's own rules.
+AutoSeasons never converts a mesh to PBR or CM itself, and never writes a `.nif` file — it only
+writes the plugin's texture-set references, and (for PBR) the rule files that tell PGPatcher which
+meshes to convert and how. The actual conversion always happens in your PGPatcher run, which should
+come after AutoSeasons (and after AutoBlend, if you use it) in your workflow, pointed at your full
+merged load order including AutoSeasons' own output.
