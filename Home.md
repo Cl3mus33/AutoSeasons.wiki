@@ -1,7 +1,6 @@
 # AutoSeasons Wiki
 
-AutoSeasons is a standalone tool for Skyrim Special Edition (also supports Skyrim GOG, Skyrim VR,
-and Enderal SE) that scans your load order for seasonal texture and mesh variants already sitting
+AutoSeasons is a standalone tool for Skyrim Special Edition that scans your load order for seasonal texture and mesh variants already sitting
 on disk, and automatically generates the plugin and `Data/Seasons/*.ini` files that
 [Seasons of Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/62861) reads at runtime to
 swap them in-game. No manual xEdit or Creation Kit work required.
