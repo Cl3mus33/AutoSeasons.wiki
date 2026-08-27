@@ -92,6 +92,10 @@ AutoSeasons decides this per grass slot, not per texture — types with a winter
 without one either keep showing their base appearance or get dropped for winter, depending on the
 end user's **Remove grass in winter** setting.
 
+Authoring a dedicated grass mod (not just adding a seasonal variant to an existing one)? See the
+[Grass Mod Guide](Grass-Mod-Guide) for the full mechanism, including the alternative of authoring
+your own seasonal `Grass` record by EditorID instead of relying on the mesh-naming convention.
+
 ## Example 4: PBR textures
 
 If you're shipping Community Shaders PBR variants, mirror the vanilla path under `textures\pbr\`,
