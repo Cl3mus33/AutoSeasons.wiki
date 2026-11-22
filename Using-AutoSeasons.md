@@ -13,11 +13,25 @@ and **Options**.
   `AutoSeasons_config.json` next to the executable every time you close the launcher normally, so
   day-to-day use doesn't require touching this at all — it's for managing multiple setups.
 
+### Mod Organizer 2 Instance
+
+Choose your Mod Organizer 2 instance (global instances are listed automatically) and the profile to
+use. With an instance selected, AutoSeasons starts itself inside that instance's virtual file
+system for the run, so it sees your real merged load order without being added to MO2's tool list.
+It also fills in **Game Location** and **Output Location** (`mods\AutoSeasons Output` in the
+instance) for you. If `ModOrganizer.exe` can't be found from the instance's own settings, a path
+field appears so you can browse to it. Leave it on **None (started from MO2)** if you start
+AutoSeasons from MO2's tool list yourself, or if you don't use Mod Organizer 2.
+
+A portable instance isn't listed; use the command-line `--mo2-instance` with its folder instead
+(see the [CLI Reference](CLI-Reference)).
+
 ### Game Location
 
-The path to your game install / merged load order. If you're running AutoSeasons through Mod
-Organizer 2, point this at MO2's virtual `Data` folder (or the game's own `Data` folder — MO2's
-VFS makes both resolve to the same merged view when launched through MO2). A warning is shown if
+The path to your game install / merged load order. If you started AutoSeasons from MO2's tool
+list, point this at MO2's virtual `Data` folder (or the game's own `Data` folder — MO2's VFS makes
+both resolve to the same merged view when launched through MO2). With an instance chosen above, it
+is filled in for you. A warning is shown if
 this doesn't look like a valid game folder.
 
 ### Game Type
@@ -53,7 +67,8 @@ modlist needs the same treatment.
 
 Opens a dialog for controlling how AutoSeasons interacts with other mods that ship their own
 `Data/Seasons/*.ini` files. See [Season Mod Conflicts](Season-Mod-Conflicts) for the full
-explanation.
+explanation. It is disabled while an MO2 instance is chosen above, because it can only scan the
+real `Data` folder from outside MO2; open the launcher without an instance to use it.
 
 ### Remove grass in winter if no winter variant exists
 

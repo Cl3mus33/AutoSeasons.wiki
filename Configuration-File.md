@@ -15,6 +15,9 @@ shape for sharing a profile or debugging.
 | `gameDir` | path | Game install / merged load order path. |
 | `gameType` | enum | Skyrim SE / VR / GOG / Enderal SE. |
 | `outputDir` | path | Output directory. |
+| `mo2Instance` | string | Mod Organizer 2 instance to run under (empty = none, started from MO2 or no MO2). |
+| `mo2Profile` | string | MO2 profile used with `mo2Instance`. |
+| `mo2Exe` | path | `ModOrganizer.exe`, only needed when it can't be found from the instance's own settings. |
 | `meshBlockList` | array of glob strings | See **Seasonal Variation Blocklist** in [Using AutoSeasons](Using-AutoSeasons). |
 | `seasonLockedEditorIDKeywords` | array of strings | See **Season-Locked EditorID Keywords** in [Using AutoSeasons](Using-AutoSeasons). |
 | `overrideForeignSeasonMods` | array of mod names | Global list of foreign mods whose coverage AutoSeasons overwrites. Populated by the **Manage Season Mod Conflicts** dialog. |
